@@ -99,3 +99,84 @@ dialog{background:var(--panel);color:var(--text);border-radius:0}
 .profile-contact{border-top:1px solid var(--line);padding-top:.65rem}
 .profile-contact p{margin:.3rem 0;overflow-wrap:anywhere}
 .profile-contact a{text-decoration:underline;text-underline-offset:.16em;margin-left:.35rem}
+
+/* Rounded mint and lavender portfolio */
+:root{
+  --base:#fcf3e4;
+  --panel:#fffdfb;
+  --text:#25213e;
+  --muted:#514a68;
+  --line:#a193bd;
+  --lime:#7653ab;
+  --mint:#dcf4ec;
+  --lavender:#f0eafa;
+  --pink:#f8d0e6;
+  --display:"Arial Rounded MT Bold","Arial Black",Arial,"MiSans VF",sans-serif;
+}
+body{background:var(--base);padding:clamp(.75rem,2vw,1.6rem) 0 1.25rem}
+.shell{width:min(1440px,calc(100% - clamp(1.3rem,6vw,6rem)))}
+.top,.hero,.about-grid,.work,#detail,.foot{border:1px solid var(--line);border-radius:clamp(1.05rem,2.25vw,2rem)}
+.top{min-height:64px;margin-bottom:.9rem;background:#f6effc;gap:.65rem}
+.mark{background:#e8dcfa;border-radius:.65rem;transform:none}
+.top nav{gap:.28rem}
+.top nav a{border-radius:999px;padding:.3rem .67rem}
+.top nav a:hover,.top nav a[aria-current="location"]{background:#e8daf8;color:#38235d}
+.top nav .contact{border:1px solid #b68aab;border-radius:999px;background:var(--pink);padding:.26rem .68rem}
+.hero{
+  overflow:hidden;
+  gap:clamp(1rem,2.8vw,3rem);
+  padding-block:clamp(1.6rem,4.5vw,4.4rem);
+  background:linear-gradient(118deg,#edf9f2 1%,#d5f0e8 59%,#e8e0f8 100%);
+  box-shadow:0 .36rem 0 #9b88b028;
+}
+.eyebrow,.kicker{color:#533678}
+.eyebrow span{background:#b68ed4;border:0;border-radius:50%}
+.hero h1{
+  font-family:var(--display);font-size:clamp(3.45rem,8.25vw,8.3rem);
+  font-weight:900;letter-spacing:-.095em;color:#342651;
+  text-shadow:2px 3px 0 #f4c9e6;line-height:.96;margin:.2em 0 .18em;
+}
+.hero-mascot{
+  position:relative;isolation:isolate;min-width:0;
+  border:1px solid #ab9cc4;border-radius:clamp(1.25rem,3.6vw,2.75rem);
+  background:radial-gradient(ellipse at 41% 34%,#fff5d4 0%,#f5eef6 48%,#ddd3f2 100%);
+  box-shadow:inset 0 0 0 .45rem #ffffff65, .24rem .3rem 0 #a893c454;
+  aspect-ratio:1.48;
+}
+.hero-mascot img{width:100%;height:100%;object-fit:contain}
+.hero-actions{gap:.6rem;margin-top:1.15rem}
+.pill,.profile-link{padding:.32rem .83rem;border-color:#a48aba;border-radius:999px;text-decoration:none}
+.pill{background:var(--pink);color:#422854}
+.profile-link{background:#ffffffa0}
+.pill:hover,.profile-link:hover{background:#eadcf8}
+.about{margin-block:1.15rem}
+.about-grid{background:linear-gradient(125deg,#d8f2ea,#ebf8f1);box-shadow:0 .32rem 0 #9b88b028}
+.profile h2{font-family:var(--display);font-weight:850;color:var(--text)}
+.profile-block,.education>div{
+  background:#fffdfb;border:1px solid var(--line);border-radius:1rem;padding:.7rem .9rem
+}
+.profile-block h3,.education dt,.profile-contact h3{color:#553a85}
+.education{margin:.55rem 0 .95rem;gap:.55rem}
+.profile-contact{border-top:1px solid #a9a1bb}
+.profile-contact a{color:#4d2e78}
+.bio .skills-title{border-bottom:0}
+.skill-group .tags li{background:#f7f1fc;color:#4a346d;border-color:#b8a6cb;border-radius:999px}
+.software-grid .software{border-color:#b5a5c7;border-radius:.76rem}
+.experience{border-color:#a9c5bd}
+.work{background:#fcf9fe;padding-top:1.3rem}
+.filters,.layouts{border-radius:999px;overflow:hidden}
+.filters button[aria-pressed=true],.layouts button[aria-pressed=true]{background:#6f4a9f;color:white}
+.filters button:hover,.layouts button:hover{background:#e8ddf5;color:#302241}
+.card,.gallery button{border-radius:1rem}
+.card:hover,.gallery button:hover{box-shadow:0 3px 0 #d4bfee}
+.index-view .card:hover{background:#eee5f7}
+#detail{background:#fffcfa}
+dialog{background:#fffbfa;border-radius:1rem}
+.foot{margin-top:1.05rem;background:#f3eafb;border:1px solid var(--line)}
+@media(max-width:690px){
+  .top nav a,.top nav .contact{padding:.22rem .36rem}
+  .hero h1{font-size:clamp(3.3rem,13.4vw,6rem)}
+  .hero-mascot{width:min(100%,29rem);margin-inline:auto}
+  .about{margin-block:.85rem}
+}
+@media(max-width:360px){.top .brand .mark{display:none}}
