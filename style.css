@@ -367,7 +367,6 @@ body{font-size:.9375rem}
 .portfolio-case .dream-header{background:linear-gradient(135deg,#edf7f0,#f2e9fa)}
 .portfolio-case .dream-header h1{color:var(--text)}
 .portfolio-case .dream-header p{color:var(--muted)}
-.portfolio-case .dream-header .pill{margin-top:0}
 .portfolio-case .dream-section{border-color:#cabfda}
 .portfolio-case .dream-intro h2{color:var(--text)}
 .case-boards{display:grid;gap:clamp(1rem,3vw,2rem)}
@@ -375,3 +374,18 @@ body{font-size:.9375rem}
 .case-boards figure button{width:100%;padding:0;border-color:#b9aacd;background:#f8f4fb}
 .case-boards figure button:hover{outline-color:#8c6ead}
 .case-boards figure img{width:100%;height:auto;object-fit:contain}
+
+.project-play{
+  display:inline-flex;align-items:center;gap:.65rem;min-height:48px;margin:.25rem 0;
+  padding:.55rem 1rem;border-radius:999px;background:#53368c;color:#fff;
+  font-weight:700;text-decoration:none;
+}
+.project-play:hover{background:#3f276e}
+.project-play:focus-visible{outline:2px solid #53368c;outline-offset:4px}
+.project-play-icon{
+  display:grid;place-items:center;width:1.6rem;height:1.6rem;flex:none;
+  border-radius:50%;background:#fff;color:#53368c;
+}
+.project-play-icon::after{
+  content:"";margin-left:.13rem;border-block:.27rem solid transparent;border-left:.45rem solid currentColor;
+}
