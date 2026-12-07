@@ -327,16 +327,17 @@ body{font-size:.9375rem}
 /* Individually composed case study */
 .dream-case{--dream-ink:#302014;--dream-paper:#f9f1e4;--dream-line:#d7c3aa}
 .dream-header{
-  display:grid;grid-template-columns:1.1fr .9fr;align-items:end;gap:1.25rem;
+  display:grid;grid-template-columns:1fr;align-items:start;gap:.75rem;
   border-radius:1.4rem;background:var(--dream-paper);padding:clamp(1rem,3vw,2.4rem);
 }
 .dream-header h1{color:var(--dream-ink);margin:.2em 0 .03em}
 .dream-header p{color:#665040}
 .dream-header p[lang="en"]{font-family:Georgia,serif;font-size:clamp(1.25rem,2.8vw,2.5rem);font-style:italic}
 .dream-section{padding-block:clamp(1.25rem,3.3vw,2.8rem);border-top:1px solid var(--dream-line)}
-.dream-intro{display:grid;grid-template-columns:1fr 2fr;align-items:start;gap:.65rem 1rem;margin-bottom:1rem}
+.dream-intro{display:grid;grid-template-columns:1fr;align-items:start;gap:.45rem;margin-bottom:1rem}
 .dream-intro h2{font-size:clamp(1.35rem,2.6vw,2.35rem);letter-spacing:normal;color:var(--dream-ink)}
-.dream-intro p{color:var(--muted);max-width:56ch}
+.dream-intro p{color:var(--muted)}
+.dream-copy span{display:block}
 .dream-case figure{min-width:0}
 .dream-case figure button{
   display:block;width:100%;height:auto;padding:0;border:1px solid var(--dream-line);

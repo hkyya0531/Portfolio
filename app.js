@@ -44,12 +44,12 @@ function renderDream(project) {
     <a class="back" href="#work">返回作品</a>
     <header class="project-header dream-header">
       <div><p class="kicker">${project.label}</p><h1 id="project-title" tabindex="-1">${project.name}</h1><p lang="en">${project.en}</p></div>
-      <p>${project.background}</p>
+      <p class="dream-copy"><span>以复古报刊亭为叙事空间，</span><span>结合多屏影像、报纸、地图和实体装置，引导观众追踪故事线索。</span></p>
     </header>
     <section class="dream-section" aria-labelledby="dream-logo-title">
       <div class="dream-intro">
         <h2 id="dream-logo-title">Logo 设计</h2>
-        <p>以时间、梦境和循环为核心意象，从钟表刻度、指针和环形轨迹提取图形元素。错位的立体字让标题带有动势，暖金与深棕营造复古幻想氛围。</p>
+        <p class="dream-copy"><span>以时间、梦境和循环为核心意象，从钟表刻度、指针和环形轨迹提取图形元素。</span><span>错位的立体字让标题带有动势，暖金与深棕营造复古幻想氛围。</span></p>
       </div>
       <div class="dream-identity">${figure(0)}<div class="dream-variants">${figure(1)}${figure(2)}</div></div>
       <ul class="dream-palette" aria-label="Logo 色板">
