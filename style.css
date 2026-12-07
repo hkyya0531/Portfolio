@@ -228,3 +228,19 @@ dialog{background:#fffbfa;border-radius:1rem}
 @media(prefers-reduced-motion:reduce){
   .typing-wing,.typing-ticks,.typing-toggle{display:none}
 }
+
+/* The felt eyelids close briefly between typing motions. */
+.typing-scene::before,.typing-scene::after{
+  content:"";position:absolute;z-index:1;pointer-events:none;
+  width:3.8%;height:6.7%;border-radius:50%;opacity:0;
+  background:radial-gradient(ellipse 43% 9% at 50% 53%,#5e4a38 0 76%,transparent 100%),#f5d97b;
+  animation:duck-blink 5.7s linear infinite;
+}
+.typing-scene::before{left:38.6%;top:39.4%}
+.typing-scene::after{left:55%;top:34.45%;background-color:#f2d27a}
+.hero-mascot.is-paused .typing-scene::before,.hero-mascot.is-paused .typing-scene::after{animation-play-state:paused}
+@keyframes duck-blink{
+  0%,41%,45%,83%,87%,100%{opacity:0}
+  42%,44%,84%,86%{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.typing-scene::before,.typing-scene::after{display:none}}
