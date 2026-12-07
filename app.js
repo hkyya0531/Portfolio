@@ -89,3 +89,9 @@ document.querySelector('.layouts').addEventListener('click', event => {
   });
   list.classList.toggle('index-view', selected.dataset.layout === 'index');
 });
+
+const typingToggle = document.querySelector('.typing-toggle');
+typingToggle.addEventListener('click', () => {
+  const paused = typingToggle.closest('.hero-mascot').classList.toggle('is-paused');
+  typingToggle.textContent = paused ? '播放动画' : '暂停动画';
+});
