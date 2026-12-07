@@ -244,3 +244,66 @@ dialog{background:#fffbfa;border-radius:1rem}
   42%,44%,84%,86%{opacity:1}
 }
 @media(prefers-reduced-motion:reduce){.typing-scene::before,.typing-scene::after{display:none}}
+
+/* A compact studio cover, with original project art as visual entry points. */
+:root{--base:#fcf3e5;--text:#292143;--muted:#584c70}
+body{font-size:.9375rem}
+.top{min-height:58px}
+.top nav,.brand{font-size:.8125rem}
+.hero{
+  position:relative;isolation:isolate;gap:clamp(.8rem,2vw,1.65rem);
+  grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+  padding-block:clamp(1rem,2.5vw,2.15rem);
+  background:radial-gradient(ellipse at 20% 22%,#fff4d6 0,transparent 43%),
+    radial-gradient(ellipse at 90% 20%,#f8cfe6 0,transparent 49%),linear-gradient(135deg,#e6f8ee,#dbe8fb 67%,#e8dbf6);
+}
+.hero::before{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.32;
+  background:repeating-linear-gradient(135deg,transparent 0 27px,#ffffff9c 28px 29px,transparent 30px 47px);
+  mask-image:linear-gradient(110deg,transparent 24%,#000 76%);
+}
+.hero-copy{padding-block:.5rem;min-width:0}
+.hero h1{font-size:clamp(2.7rem,5.7vw,6.2rem);text-shadow:2px 3px 0 #f6bfdc}
+.hero .intro{font-size:.9rem}
+.eyebrow,.kicker{font-size:.75rem}
+.hero-mascot{
+  width:100%;margin:0;max-height:27rem;aspect-ratio:1.56;
+  background:radial-gradient(ellipse at 40% 30%,#fff7ca 0,transparent 38%),
+    radial-gradient(ellipse at 80% 70%,#f9d2e8 0,transparent 48%),linear-gradient(146deg,#d3f2f2,#d9cff4 76%);
+  border:clamp(.3rem,.6vw,.6rem) solid #bba9de;
+  box-shadow:inset 0 0 0 1px #8e77b5,0 5px 0 #a291bd54;
+}
+.typing-scene{height:100%;width:auto;max-width:100%;aspect-ratio:1.5}
+.cover-work{
+  grid-column:1/-1;display:grid;grid-template-columns:1.08fr .96fr .96fr;gap:.7rem;
+}
+.cover-project{
+  position:relative;display:grid;grid-template-columns:38% minmax(0,1fr);align-items:center;
+  gap:.6rem;border:1px solid #a492c0;border-radius:1rem;padding:.42rem;
+  overflow:hidden;min-width:0;transition:transform .2s,box-shadow .2s;
+  box-shadow:0 3px 0 #9c88b929;
+}
+.cover-project-dream{background:#d9f2e9}
+.cover-project-stage{background:#e7daf7}
+.cover-project-music{background:#f7d8e9}
+.cover-project img{aspect-ratio:1.52;height:auto;object-fit:cover;border-radius:.65rem}
+.cover-project span{font-size:.85rem;font-weight:750;line-height:1.35;overflow-wrap:anywhere}
+.cover-project small{display:block;margin-top:.18rem;font-size:.72rem;font-weight:400;color:#554866}
+.cover-project:hover{transform:translateY(-3px);box-shadow:0 5px 0 #9c88b95c}
+.section-head h2,.profile h2{font-size:clamp(1.85rem,3.3vw,3.3rem)}
+.project-header h1{font-size:clamp(2.05rem,5vw,4.5rem)}
+.project-header>p:last-child{font-size:1rem}
+.story h2,.gallery-head h2,.bio h3,.bio .skills-title{font-size:1rem}
+.card h3{font-size:1rem}
+.card-caption p,.card-caption span,.tags li,.software-grid .software,.filters button,.layouts button,.experience time,.experience p{font-size:.8125rem}
+@media(max-width:690px){
+  .hero{grid-template-columns:1fr;gap:1rem}
+  .hero h1{font-size:clamp(2.7rem,10vw,5rem)}
+  .hero-mascot{width:min(100%,30rem);margin-inline:auto}
+  .top nav{font-size:.775rem}
+  .cover-work{gap:.35rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cover-project{grid-template-columns:1fr;gap:.3rem;padding:.29rem;border-radius:.7rem;align-content:start}
+  .cover-project img{border-radius:.5rem}
+  .cover-project span{font-size:.73rem}
+  .cover-project small{display:none}
+}
