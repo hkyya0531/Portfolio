@@ -239,15 +239,16 @@ dialog{background:#fffbfa;border-radius:1rem}
 @media(prefers-reduced-motion:reduce){.typing-scene::before,.typing-scene::after{display:none}}
 
 /* A compact studio cover, with original project art as visual entry points. */
-:root{--base:#fcf3e5;--text:#292143;--muted:#584c70}
+:root{--base:#fff;--text:#292143;--muted:#584c70}
 body{font-size:.9375rem}
 .top{min-height:58px}
 .top nav,.brand{font-size:.8125rem}
 .hero{
   position:relative;isolation:isolate;gap:clamp(.8rem,2vw,1.65rem);
+  border:0;box-shadow:none;
   grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
   padding-block:clamp(1rem,2.5vw,2.15rem);
-  background:radial-gradient(ellipse at 20% 22%,#fff4d6 0,transparent 43%),
+  background:radial-gradient(ellipse at 20% 22%,#fff 0,transparent 43%),
     radial-gradient(ellipse at 90% 20%,#f8cfe6 0,transparent 49%),linear-gradient(135deg,#e6f8ee,#dbe8fb 67%,#e8dbf6);
 }
 .hero::before{
@@ -261,10 +262,10 @@ body{font-size:.9375rem}
 .eyebrow,.kicker{font-size:.75rem}
 .hero-mascot{
   width:100%;margin:0;max-height:27rem;aspect-ratio:1.56;
-  background:radial-gradient(ellipse at 40% 30%,#fff7ca 0,transparent 38%),
+  background:radial-gradient(ellipse at 40% 30%,#f5fcff 0,transparent 38%),
     radial-gradient(ellipse at 80% 70%,#f9d2e8 0,transparent 48%),linear-gradient(146deg,#d3f2f2,#d9cff4 76%);
-  border:clamp(.3rem,.6vw,.6rem) solid #bba9de;
-  box-shadow:inset 0 0 0 1px #8e77b5,0 5px 0 #a291bd54;
+  border:0;
+  box-shadow:none;
 }
 .typing-scene{height:100%;width:auto;max-width:100%;aspect-ratio:1.5}
 .cover-work{
