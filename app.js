@@ -24,9 +24,49 @@ function drawCards(filter = 'all') {
 function displayImage(index) {
   position = (index + gallery.length) % gallery.length;
   const [page, description] = gallery[position];
-  preview.src = `art/${page}.webp`;
+  preview.src = typeof page === 'number' ? `art/${page}.webp` : page;
   preview.alt = description;
   label.textContent = `${description} · ${position + 1} / ${gallery.length}`;
+}
+
+function renderDream(project) {
+  gallery = [
+    ['dream-logo.webp', '主标志'], ['dream-english.webp', '英文标志'],
+    ['dream-vertical.webp', '竖版标志'], ['dream-scene.webp', '场景设计'],
+    ['dream-characters.webp', '角色设计'], ['dream-installation.webp', '报刊亭与展陈物料'],
+    ['dream-booklet.webp', '宣传册实物'], ['dream-visitor.webp', '现场体验']
+  ];
+  const figure = index => {
+    const [image, caption] = gallery[index];
+    return `<figure><button type="button" data-image="${index}" aria-label="高清预览：${caption}"><img src="${image}" alt="${caption}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}></button><figcaption>${caption}</figcaption></figure>`;
+  };
+  return `<article class="dream-case">
+    <a class="back" href="#work">返回作品</a>
+    <header class="project-header dream-header">
+      <div><p class="kicker">${project.label}</p><h1 id="project-title" tabindex="-1">${project.name}</h1><p lang="en">${project.en}</p></div>
+      <p>${project.background}</p>
+    </header>
+    <section class="dream-section" aria-labelledby="dream-logo-title">
+      <div class="dream-intro">
+        <h2 id="dream-logo-title">Logo 设计</h2>
+        <p>以时间、梦境和循环为核心意象，从钟表刻度、指针和环形轨迹提取图形元素。错位的立体字让标题带有动势，暖金与深棕营造复古幻想氛围。</p>
+      </div>
+      <div class="dream-identity">${figure(0)}<div class="dream-variants">${figure(1)}${figure(2)}</div></div>
+      <ul class="dream-palette" aria-label="Logo 色板">
+        <li style="--swatch:#f7f5f0">#F7F5F0</li><li style="--swatch:#c19c6c">#C19C6C</li><li style="--swatch:#5c2f05">#5C2F05</li><li style="--swatch:#f39800">#F39800</li>
+      </ul>
+    </section>
+    <section class="dream-section" aria-labelledby="dream-scene-title">
+      <div class="dream-intro"><h2 id="dream-scene-title">场景与角色</h2><p>从冰雪遗迹的环境设计，到角色草图、转面和动作表现。</p></div>
+      <div class="dream-world">${figure(3)}${figure(4)}</div>
+      <a class="pill" href="${project.video}" target="_blank" rel="noopener noreferrer">${project.videoLabel}</a>
+    </section>
+    <section class="dream-section" aria-labelledby="dream-exhibit-title">
+      <div class="dream-intro"><h2 id="dream-exhibit-title">展陈交互</h2><p>以复古报刊亭为叙事空间，通过多屏影像、报纸、地图和实体电话串联线索。</p></div>
+      <ol class="dream-flow"><li><b>观看动画</b><span>观看五段铺垫动画，进入故事情境。</span></li><li><b>接听电话</b><span>电话响起后，录音引导观众进入过去的剧情。</span></li><li><b>探索场景</b><span>用键盘操控角色，与场景人物对话并搜集线索。</span></li></ol>
+      <div class="dream-exhibit">${figure(5)}${figure(6)}${figure(7)}</div>
+    </section>
+  </article>`;
 }
 
 function showRoute() {
@@ -41,6 +81,12 @@ function showRoute() {
   document.title = project ? `${project.name} — 胡可熠作品集` : '胡可熠 KEYI HU — 视觉设计作品集';
   if (!project) {
     requestAnimationFrame(() => document.getElementById(route || 'home')?.scrollIntoView());
+    return;
+  }
+  if (project.id === 'after-the-dream') {
+    detail.innerHTML = renderDream(project);
+    detail.querySelector('h1').focus({preventScroll:true});
+    window.scrollTo(0, 0);
     return;
   }
   gallery = project.gallery;
