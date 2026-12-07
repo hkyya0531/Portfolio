@@ -370,8 +370,8 @@ body{font-size:.9375rem}
 .portfolio-case .dream-header .pill{margin-top:0}
 .portfolio-case .dream-section{border-color:#cabfda}
 .portfolio-case .dream-intro h2{color:var(--text)}
-.case-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
-.case-images figure:only-child,.case-wide-last figure:last-child{grid-column:1/-1}
-.case-images figure button{border-color:#b9aacd;background:#f8f4fb}
-.case-images figure button:hover{outline-color:#8c6ead}
-@media(max-width:690px){.case-images{grid-template-columns:1fr;gap:.75rem}}
+.case-boards{display:grid;gap:clamp(1rem,3vw,2rem)}
+.case-boards figure{margin:0}
+.case-boards figure button{width:100%;padding:0;border-color:#b9aacd;background:#f8f4fb}
+.case-boards figure button:hover{outline-color:#8c6ead}
+.case-boards figure img{width:100%;height:auto;object-fit:contain}

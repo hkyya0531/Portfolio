@@ -8,20 +8,20 @@ const projects = [
 
 const caseStudies = {
   'music-visuals': [
-    {title:'电台直播宣传', lines:['为东方风云榜电台直播设计 App 开屏与站内横幅。','把人物与活动信息作为主视觉，按不同屏幕尺寸调整构图。'], images:[['music-app.webp','App 开屏与站内横幅'],['music-banner.webp','移动端展示细节']]},
-    {title:'花牌与线下周边', lines:['将宣传视觉延展到鸟巢应援花牌和线下周边。','根据现场观看距离和印刷物料的尺寸调整画面层级。'], images:[['music-fan.webp','鸟巢花牌设计'],['music-event.webp','花牌的线上展示与现场应用'],['music-goods.webp','印刷与线下周边']], wideLast:true}
+    {title:'电台直播宣传', lines:['为东方风云榜电台直播设计 App 开屏与站内横幅。','把人物与活动信息作为主视觉，按不同屏幕尺寸调整构图。'], boards:[[14, "电台直播开屏与站内横幅"]]},
+    {title:'花牌与线下周边', lines:['将宣传视觉延展到鸟巢应援花牌和线下周边。','根据现场观看距离和印刷物料的尺寸调整画面层级。'], boards:[[15, "鸟巢花牌与展示"], [16, "线下周边设计"]]}
   ],
   unnamed: [
-    {title:'剧场空间与舞台', lines:['以像素游戏为视觉线索，设计舞台、屏幕与剧场空间。','通过不同色彩的灯光和屏幕内容，区分演出场景。'], images:[['stage-wide.webp','剧场空间全景'],['stage-light.webp','灯光与舞台视觉']]},
-    {title:'角色与卡面', lines:['从剧本角色提炼像素形象，再延展到视觉卡牌。','用色彩区分不同角色，让成组卡面保持统一的图形语言。'], images:[['stage-cards.webp','像素角色与视觉卡牌']]}
+    {title:'剧场空间与舞台', lines:['以像素游戏为视觉线索，设计舞台、屏幕与剧场空间。','通过不同色彩的灯光和屏幕内容，区分演出场景。'], boards:[[4, "剧场主视觉"], [5, "项目背景与空间全景"], [6, "舞台及屏幕视觉效果"]]},
+    {title:'角色与卡面', lines:['从剧本角色提炼像素形象，再延展到视觉卡牌。','用色彩区分不同角色，让成组卡面保持统一的图形语言。'], boards:[[17, "像素角色与视觉卡牌"]]}
   ],
   'within-the-algorithm': [
-    {title:'角色与算法城市', lines:['以算法精灵作为故事主角，把推荐系统转译成可探索的虚拟城市。','用角色造型和城市中的信息提示表现用户偏好逐渐被强化。'], images:[['algorithm-character.webp','算法精灵角色设计'],['algorithm-city.webp','虚拟城市场景']]},
-    {title:'故事板与视觉延展', lines:['以故事板梳理角色进入城市、接收推荐、陷入循环的叙事过程。','结合界面、色彩和动效呈现信息不断聚拢的过程。'], images:[['algorithm-board.webp','故事板设计'],['algorithm-motion.webp','动画视觉与界面设计']]}
+    {title:'角色与算法城市', lines:['以算法精灵作为故事主角，把推荐系统转译成可探索的虚拟城市。','用角色造型和城市中的信息提示表现用户偏好逐渐被强化。'], boards:[[18, "项目主视觉"], [19, "项目介绍标题"], [20, "项目介绍"], [21, "角色设计"]]},
+    {title:'故事板与视觉延展', lines:['以故事板梳理角色进入城市、接收推荐、陷入循环的叙事过程。','结合界面、色彩和动效呈现信息不断聚拢的过程。'], boards:[[22, "故事板"], [23, "视觉设计"], [24, "动画场景设计"]]}
   ],
   xi: [
-    {title:'呼吸与虚拟空间', lines:['以呼吸为核心组织 VR 体验，探索身体感受与虚拟场景之间的联系。','通过场景色彩、光线与空间变化构建不同阶段的感官氛围。'], images:[['xi-world.webp','联觉场景总览'],['xi-light.webp','虚拟场景与视觉细节'],['xi-cave.webp','场景的明暗与纵深']], wideLast:true},
-    {title:'穿戴式装置', lines:['用 3D 打印模型探索佩戴装置的形态。','将实体装置与虚拟环境放在同一体验中，呈现身体参与的方式。'], images:[['xi-model.webp','穿戴式装置模型与造型推演']]}
+    {title:'呼吸与虚拟空间', lines:['以呼吸为核心组织 VR 体验，探索身体感受与虚拟场景之间的联系。','通过场景色彩、光线与空间变化构建不同阶段的感官氛围。'], boards:[[25, "项目主视觉"], [26, "项目背景与体验流程"], [27, "联觉场景"], [28, "虚拟场景"], [29, "场景氛围"]]},
+    {title:'穿戴式装置', lines:['用 3D 打印模型探索佩戴装置的形态。','将实体装置与虚拟环境放在同一体验中，呈现身体参与的方式。'], boards:[[30, "穿戴式装置模型"]]}
   ]
 };
 
@@ -43,14 +43,22 @@ function drawCards(filter = 'all') {
 function displayImage(index) {
   position = (index + gallery.length) % gallery.length;
   const [page, description] = gallery[position];
-  preview.src = typeof page === 'number' ? `art/${page}.webp` : page;
+  preview.src = page;
   preview.alt = description;
   label.textContent = `${description} · ${position + 1} / ${gallery.length}`;
 }
 
+function renderBoards(boards) {
+  const start = gallery.length;
+  const images = boards.map(([page, caption]) => [`artboard-${page}.webp`, caption]);
+  gallery.push(...images);
+  return `<div class="case-boards">${images.map(([image, caption], index) =>
+    `<figure><button type="button" data-image="${start + index}" aria-label="高清预览：${caption}"><img src="${image}" alt="${caption}" width="2400" height="1350" loading="lazy" decoding="async"></button><figcaption>${caption}</figcaption></figure>`
+  ).join('')}</div>`;
+}
+
 function renderCase(project, sections) {
-  gallery = sections.flatMap(section => section.images);
-  let index = 0;
+  gallery = [];
   return `<article class="dream-case portfolio-case">
     <a class="back" href="#work">返回作品</a>
     <header class="project-header dream-header">
@@ -60,12 +68,12 @@ function renderCase(project, sections) {
     </header>
     ${sections.map(section => `<section class="dream-section">
       <div class="dream-intro"><h2>${section.title}</h2><p class="dream-copy">${section.lines.map(line => `<span>${line}</span>`).join('')}</p></div>
-      <div class="case-images${section.wideLast ? ' case-wide-last' : ''}">
-        ${section.images.map(([image, caption]) => `<figure><button type="button" data-image="${index++}" aria-label="高清预览：${caption}"><img src="${image}" alt="${caption}" loading="lazy"></button><figcaption>${caption}</figcaption></figure>`).join('')}
-      </div>
+      ${renderBoards(section.boards)}
     </section>`).join('')}
   </article>`;
 }
+
+const dreamBoards = [[7,'项目主视觉'],[8,'展陈设计'],[9,'场景设计'],[10,'角色设计'],[11,'标题与标志设计'],[12,'动画设计'],[13,'展陈效果']];
 
 function renderDream(project) {
   gallery = [
@@ -104,6 +112,10 @@ function renderDream(project) {
       <ol class="dream-flow"><li><b>观看动画</b><span>观看五段铺垫动画，进入故事情境。</span></li><li><b>接听电话</b><span>电话响起后，录音引导观众进入过去的剧情。</span></li><li><b>探索场景</b><span>用键盘操控角色，与场景人物对话并搜集线索。</span></li></ol>
       <div class="dream-exhibit">${figure(5)}${figure(6)}${figure(7)}</div>
     </section>
+    <section class="dream-section">
+      <div class="dream-intro"><h2>完整作品画板</h2></div>
+      ${renderBoards(dreamBoards)}
+    </section>
   </article>`;
 }
 
@@ -121,19 +133,7 @@ function showRoute() {
     requestAnimationFrame(() => document.getElementById(route || 'home')?.scrollIntoView());
     return;
   }
-  if (project.id === 'after-the-dream' || caseStudies[project.id]) {
-    detail.innerHTML = project.id === 'after-the-dream' ? renderDream(project) : renderCase(project, caseStudies[project.id]);
-    detail.querySelector('h1').focus({preventScroll:true});
-    window.scrollTo(0, 0);
-    return;
-  }
-  gallery = project.gallery;
-  detail.innerHTML = `<a class="back" href="#work">返回作品</a><header class="project-header"><p class="kicker">${project.label}</p><h1 id="project-title" tabindex="-1">${project.name}</h1><p>${project.en}</p></header>
-    <div class="story"><section><h2>创作背景</h2><p>${project.background}</p></section><section><h2>设计思路</h2><p>${project.idea}</p></section></div>
-    ${project.video ? `<p style="margin: -1rem 0 1.5rem"><a class="pill" href="${project.video}" target="_blank" rel="noopener noreferrer">${project.videoLabel || '观看完整短片'}</a></p>` : ''}
-    <div class="gallery-head"><h2>作品细节</h2><p>点按图片查看高清预览</p></div>
-    <div class="gallery">${gallery.map(([page, caption], index) => `<figure><button data-image="${index}" type="button" aria-label="高清预览：${caption}"><img src="art/${page}-thumb.webp" alt="${caption}" loading="lazy"></button><figcaption>${caption}</figcaption></figure>`).join('')}</div>
-    `;
+  detail.innerHTML = project.id === 'after-the-dream' ? renderDream(project) : renderCase(project, caseStudies[project.id]);
   detail.querySelector('h1').focus({preventScroll:true});
   window.scrollTo(0, 0);
 }
