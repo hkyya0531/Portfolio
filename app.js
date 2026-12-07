@@ -90,8 +90,35 @@ document.querySelector('.layouts').addEventListener('click', event => {
   list.classList.toggle('index-view', selected.dataset.layout === 'index');
 });
 
-const typingToggle = document.querySelector('.typing-toggle');
-typingToggle.addEventListener('click', () => {
-  const paused = typingToggle.closest('.hero-mascot').classList.toggle('is-paused');
-  typingToggle.textContent = paused ? '播放动画' : '暂停动画';
+const duck = document.querySelector('.typing-scene');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let poseTimer;
+
+function resumeTyping(delay = 11000) {
+  clearTimeout(poseTimer);
+  duck.dataset.pose = 'typing';
+  if (reducedMotion.matches || document.hidden) return;
+  poseTimer = setTimeout(() => {
+    duck.dataset.pose = 'rest';
+    poseTimer = setTimeout(() => resumeTyping(14000 + Math.random() * 7000), 3400);
+  }, delay);
+}
+
+function greetDuck() {
+  clearTimeout(poseTimer);
+  duck.dataset.pose = 'hello';
+}
+
+duck.addEventListener('pointerenter', event => {
+  if (event.pointerType === 'mouse') greetDuck();
 });
+duck.addEventListener('pointerleave', event => {
+  if (event.pointerType === 'mouse') resumeTyping();
+});
+duck.addEventListener('click', () => {
+  greetDuck();
+  poseTimer = setTimeout(resumeTyping, 2300);
+});
+reducedMotion.addEventListener('change', () => resumeTyping());
+document.addEventListener('visibilitychange', () => resumeTyping());
+resumeTyping();
