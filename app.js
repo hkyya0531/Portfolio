@@ -57,14 +57,22 @@ function renderBoards(boards) {
   ).join('')}</div>`;
 }
 
+function renderVideoLink(project) {
+  if (!project.video) return '';
+  return `<div><a class="project-play" href="${project.video}" target="_blank" rel="noopener noreferrer">
+    <span class="project-play-icon" aria-hidden="true"></span>
+    ${project.videoLabel || '观看完整短片'}
+  </a></div>`;
+}
+
 function renderCase(project, sections) {
   gallery = [];
   return `<article class="dream-case portfolio-case">
     <a class="back" href="#work">返回作品</a>
     <header class="project-header dream-header">
       <div><p class="kicker">${project.label}</p><h1 id="project-title" tabindex="-1">${project.name}</h1><p lang="en">${project.en}</p></div>
+      ${renderVideoLink(project)}
       <p>${project.background}</p>
-      ${project.video ? `<div><a class="pill" href="${project.video}" target="_blank" rel="noopener noreferrer">${project.videoLabel || '观看完整短片'}</a></div>` : ''}
     </header>
     ${sections.map(section => `<section class="dream-section">
       <div class="dream-intro"><h2>${section.title}</h2><p class="dream-copy">${section.lines.map(line => `<span>${line}</span>`).join('')}</p></div>
@@ -90,6 +98,7 @@ function renderDream(project) {
     <a class="back" href="#work">返回作品</a>
     <header class="project-header dream-header">
       <div><p class="kicker">${project.label}</p><h1 id="project-title" tabindex="-1">${project.name}</h1><p lang="en">${project.en}</p></div>
+      ${renderVideoLink(project)}
       <p class="dream-copy"><span>以复古报刊亭为叙事空间，</span><span>结合多屏影像、报纸、地图和实体装置，引导观众追踪故事线索。</span></p>
     </header>
     <section class="dream-section" aria-labelledby="dream-logo-title">
@@ -105,7 +114,6 @@ function renderDream(project) {
     <section class="dream-section" aria-labelledby="dream-scene-title">
       <div class="dream-intro"><h2 id="dream-scene-title">场景与角色</h2><p>从冰雪遗迹的环境设计，到角色草图、转面和动作表现。</p></div>
       <div class="dream-world">${figure(3)}${figure(4)}</div>
-      <a class="pill" href="${project.video}" target="_blank" rel="noopener noreferrer">${project.videoLabel}</a>
     </section>
     <section class="dream-section" aria-labelledby="dream-exhibit-title">
       <div class="dream-intro"><h2 id="dream-exhibit-title">展陈交互</h2><p>以复古报刊亭为叙事空间，通过多屏影像、报纸、地图和实体电话串联线索。</p></div>
