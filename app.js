@@ -6,6 +6,25 @@ const projects = [
   {id:'xi', name:'吸·息·浠', en:'XI Eleven', label:'沉浸式媒体 / VR 体验', filter:['experience'], cover:25, background:'一项以呼吸体验为核心的 VR 交互设计，通过虚拟环境与佩戴装置探索呼吸和感官体验之间的联系。', idea:'以不同色彩与光线组织虚拟场景，并结合体验流程和 3D 打印穿戴式装置模型，将身体参与纳入整体设计。', gallery:[[25,'项目主视觉'],[26,'背景与体验流程'],[27,'空间与视觉细节'],[28,'虚拟场景'],[29,'场景氛围'],[30,'穿戴式装置模型']]}
 ];
 
+const caseStudies = {
+  'music-visuals': [
+    {title:'电台直播宣传', lines:['为东方风云榜电台直播设计 App 开屏与站内横幅。','把人物与活动信息作为主视觉，按不同屏幕尺寸调整构图。'], images:[['music-app.webp','App 开屏与站内横幅'],['music-banner.webp','移动端展示细节']]},
+    {title:'花牌与线下周边', lines:['将宣传视觉延展到鸟巢应援花牌和线下周边。','根据现场观看距离和印刷物料的尺寸调整画面层级。'], images:[['music-fan.webp','鸟巢花牌设计'],['music-event.webp','花牌的线上展示与现场应用'],['music-goods.webp','印刷与线下周边']], wideLast:true}
+  ],
+  unnamed: [
+    {title:'剧场空间与舞台', lines:['以像素游戏为视觉线索，设计舞台、屏幕与剧场空间。','通过不同色彩的灯光和屏幕内容，区分演出场景。'], images:[['stage-wide.webp','剧场空间全景'],['stage-light.webp','灯光与舞台视觉']]},
+    {title:'角色与卡面', lines:['从剧本角色提炼像素形象，再延展到视觉卡牌。','用色彩区分不同角色，让成组卡面保持统一的图形语言。'], images:[['stage-cards.webp','像素角色与视觉卡牌']]}
+  ],
+  'within-the-algorithm': [
+    {title:'角色与算法城市', lines:['以算法精灵作为故事主角，把推荐系统转译成可探索的虚拟城市。','用角色造型和城市中的信息提示表现用户偏好逐渐被强化。'], images:[['algorithm-character.webp','算法精灵角色设计'],['algorithm-city.webp','虚拟城市场景']]},
+    {title:'故事板与视觉延展', lines:['以故事板梳理角色进入城市、接收推荐、陷入循环的叙事过程。','结合界面、色彩和动效呈现信息不断聚拢的过程。'], images:[['algorithm-board.webp','故事板设计'],['algorithm-motion.webp','动画视觉与界面设计']]}
+  ],
+  xi: [
+    {title:'呼吸与虚拟空间', lines:['以呼吸为核心组织 VR 体验，探索身体感受与虚拟场景之间的联系。','通过场景色彩、光线与空间变化构建不同阶段的感官氛围。'], images:[['xi-world.webp','联觉场景总览'],['xi-light.webp','虚拟场景与视觉细节'],['xi-cave.webp','场景的明暗与纵深']], wideLast:true},
+    {title:'穿戴式装置', lines:['用 3D 打印模型探索佩戴装置的形态。','将实体装置与虚拟环境放在同一体验中，呈现身体参与的方式。'], images:[['xi-model.webp','穿戴式装置模型与造型推演']]}
+  ]
+};
+
 const list = document.querySelector('#cards');
 const home = document.querySelector('#home');
 const detail = document.querySelector('#detail');
@@ -27,6 +46,25 @@ function displayImage(index) {
   preview.src = typeof page === 'number' ? `art/${page}.webp` : page;
   preview.alt = description;
   label.textContent = `${description} · ${position + 1} / ${gallery.length}`;
+}
+
+function renderCase(project, sections) {
+  gallery = sections.flatMap(section => section.images);
+  let index = 0;
+  return `<article class="dream-case portfolio-case">
+    <a class="back" href="#work">返回作品</a>
+    <header class="project-header dream-header">
+      <div><p class="kicker">${project.label}</p><h1 id="project-title" tabindex="-1">${project.name}</h1><p lang="en">${project.en}</p></div>
+      <p>${project.background}</p>
+      ${project.video ? `<div><a class="pill" href="${project.video}" target="_blank" rel="noopener noreferrer">${project.videoLabel || '观看完整短片'}</a></div>` : ''}
+    </header>
+    ${sections.map(section => `<section class="dream-section">
+      <div class="dream-intro"><h2>${section.title}</h2><p class="dream-copy">${section.lines.map(line => `<span>${line}</span>`).join('')}</p></div>
+      <div class="case-images${section.wideLast ? ' case-wide-last' : ''}">
+        ${section.images.map(([image, caption]) => `<figure><button type="button" data-image="${index++}" aria-label="高清预览：${caption}"><img src="${image}" alt="${caption}" loading="lazy"></button><figcaption>${caption}</figcaption></figure>`).join('')}
+      </div>
+    </section>`).join('')}
+  </article>`;
 }
 
 function renderDream(project) {
@@ -83,8 +121,8 @@ function showRoute() {
     requestAnimationFrame(() => document.getElementById(route || 'home')?.scrollIntoView());
     return;
   }
-  if (project.id === 'after-the-dream') {
-    detail.innerHTML = renderDream(project);
+  if (project.id === 'after-the-dream' || caseStudies[project.id]) {
+    detail.innerHTML = project.id === 'after-the-dream' ? renderDream(project) : renderCase(project, caseStudies[project.id]);
     detail.querySelector('h1').focus({preventScroll:true});
     window.scrollTo(0, 0);
     return;
