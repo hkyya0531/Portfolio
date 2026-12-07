@@ -9,7 +9,6 @@ const projects = [
 const list = document.querySelector('#cards');
 const home = document.querySelector('#home');
 const detail = document.querySelector('#detail');
-const about = document.querySelector('#about');
 const viewer = document.querySelector('#viewer');
 const preview = document.querySelector('#preview');
 const label = document.querySelector('#caption');
@@ -34,19 +33,11 @@ function showRoute() {
   if (viewer.open) viewer.close();
   const route = location.hash.slice(1);
   const project = projects.find(item => route === `project/${item.id}`);
-  const aboutPage = route === 'about';
-  home.hidden = Boolean(project) || aboutPage;
+  home.hidden = Boolean(project);
   detail.hidden = !project;
-  about.hidden = !aboutPage;
   const aboutLink = document.querySelector('.top a[href="#about"]');
-  if (aboutPage) {
-    aboutLink.setAttribute('aria-current', 'page');
-    document.title = 'About Me — 胡可熠作品集';
-    about.querySelector('h1').focus({preventScroll:true});
-    window.scrollTo(0, 0);
-    return;
-  }
-  aboutLink.removeAttribute('aria-current');
+  if (route === 'about') aboutLink.setAttribute('aria-current', 'location');
+  else aboutLink.removeAttribute('aria-current');
   document.title = project ? `${project.name} — 胡可熠作品集` : '胡可熠 KEYI HU — 视觉设计作品集';
   if (!project) {
     requestAnimationFrame(() => document.getElementById(route || 'home')?.scrollIntoView());
