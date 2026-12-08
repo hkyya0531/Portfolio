@@ -421,3 +421,5 @@ body{font-size:.9375rem}
     justify-self: center;
   }
 }
+
+#home { scroll-margin-top: 6rem; }
