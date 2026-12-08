@@ -389,3 +389,35 @@ body{font-size:.9375rem}
 .project-play-icon::after{
   content:"";margin-left:.13rem;border-block:.27rem solid transparent;border-left:.45rem solid currentColor;
 }
+
+@media (min-width: 901px) and (min-height: 480px) {
+  body {
+    --desktop-inset: clamp(.75rem, 1.4svh, 1.25rem);
+    --desktop-nav: 3.625rem;
+    --desktop-gap: clamp(.65rem, 1.6svh, 1rem);
+    --desktop-cover: calc(100svh - var(--desktop-inset) * 2 - var(--desktop-nav) - var(--desktop-gap));
+    padding-top: var(--desktop-inset);
+  }
+
+  .top {
+    min-height: var(--desktop-nav);
+    margin-bottom: var(--desktop-gap);
+  }
+
+  .hero {
+    --cover-padding: clamp(1rem, 3svh, 2.15rem);
+    min-height: var(--desktop-cover);
+    padding-block: var(--cover-padding);
+    padding-inline: clamp(1.5rem, 4vw, 3.75rem);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.7rem, min(5.7vw, 12svh), 6.2rem);
+  }
+
+  .hero-mascot {
+    width: min(100%, calc((var(--desktop-cover) - var(--cover-padding) * 2) * 1.56));
+    max-height: none;
+    justify-self: center;
+  }
+}
