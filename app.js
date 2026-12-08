@@ -138,7 +138,10 @@ function showRoute() {
   else aboutLink.removeAttribute('aria-current');
   document.title = project ? `${project.name} — 胡可熠作品集` : '胡可熠 KEYI HU — 视觉设计作品集';
   if (!project) {
-    requestAnimationFrame(() => document.getElementById(route || 'home')?.scrollIntoView());
+    requestAnimationFrame(() => {
+      if (!route || route === 'home') window.scrollTo(0, 0);
+      else document.getElementById(route)?.scrollIntoView();
+    });
     return;
   }
   detail.innerHTML = project.id === 'after-the-dream' ? renderDream(project) : renderCase(project, caseStudies[project.id]);
